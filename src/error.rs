@@ -64,7 +64,7 @@ impl Error {
     /// such as a transport or a client certificate.
     ///
     /// ```
-    /// use isakmp::{Error, ErrorKind};
+    /// use ipsec_ike::{Error, ErrorKind};
     ///
     /// let error = Error::new(ErrorKind::Crypto, "the token was removed");
     /// assert_eq!(error.kind(), ErrorKind::Crypto);

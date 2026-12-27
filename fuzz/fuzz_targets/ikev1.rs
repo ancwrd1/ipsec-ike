@@ -3,7 +3,7 @@
 
 use std::sync::LazyLock;
 
-use isakmp::{
+use ipsec_ike::{
     ikev1::{codec::Ikev1Codec, payload::Payload, session::Ikev1Session},
     message::IsakmpMessageCodec,
     model::Identity,

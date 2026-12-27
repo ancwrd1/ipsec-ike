@@ -9,7 +9,7 @@ use std::{
 use anyhow::Context;
 use bytes::Bytes;
 use clap::{Parser, Subcommand, ValueEnum};
-use isakmp::{
+use ipsec_ike::{
     ikev2::{
         config::Ikev2Config,
         service::{Ikev2AuthRequest, Ikev2Service, Ikev2Step},

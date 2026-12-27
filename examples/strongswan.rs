@@ -19,7 +19,7 @@ use std::{
 use anyhow::{Context, bail};
 use clap::Parser;
 use ipnet::Ipv4Net;
-use isakmp::{
+use ipsec_ike::{
     ErrorKind,
     esp::{EspCodec, EspEncapType},
     ikev2::{

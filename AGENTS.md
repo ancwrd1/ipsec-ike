@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## What this is
 
-`isakmp` is a Rust library implementing a **minimal IKE/ISAKMP initiator** — IKEv2
+`ipsec-ike` is a Rust library implementing a **minimal IKE/ISAKMP initiator** — IKEv2
 (RFC 7296) for standard gateways and Check Point's, IKEv1 (RFC 2409) for **Check
 Point VPN gateways** only — plus the ESP data path. It is consumed mainly by
 [snx-rs](https://github.com/ancwrd1/snx-rs). Only what a client needs to bring up a

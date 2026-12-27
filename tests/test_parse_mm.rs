@@ -1,4 +1,4 @@
-use isakmp::{
+use ipsec_ike::{
     ikev1::{codec::Ikev1Codec, session::Ikev1Session},
     message::IsakmpMessageCodec,
     model::Identity,

@@ -17,8 +17,9 @@ The first version for gateways other than Check Point's.
 
 ### Changed
 
+- The crate is now called `ipsec-ike`, so its paths start with `ipsec_ike::`. It was `isakmp`.
 - IKEv1 and the TCPT transport, both for Check Point gateways only, need the features `ikev1` and `tcpt`, which are off by default.
-- All functions return `isakmp::Error`, whose `kind()` tells apart a refused login, a timeout and the rest. It was `anyhow::Error`; `error.downcast_ref::<ExchangeRejected>()` is now `error.rejection()`.
+- All functions return `ipsec_ike::Error`, whose `kind()` tells apart a refused login, a timeout and the rest. It was `anyhow::Error`; `error.downcast_ref::<ExchangeRejected>()` is now `error.rejection()`.
 - `Ikev2Service::new` takes an `Ikev2Config`.
 - The steps of a login have new names. `Ikev2Service`: `do_sa_init` is now `init_ike_sa`, `do_auth` is `authenticate` and `step` is `answer_challenge`. `Ikev1Service`: `do_sa_proposal` is now `propose_sa`, `do_key_exchange` is `exchange_keys`, `do_identity_protection` is `exchange_identities`, `do_esp_proposal` is `propose_esp` and `respond_esp_proposal` is `accept_esp`.
 - `AuthResult::office_mode` is optional, as are the `OfficeMode` parameter of `IsakmpSession::save` and the result of `IsakmpSession::load`. Sessions saved by 0.2 can still be loaded.

@@ -13,7 +13,7 @@ use cryptoki::{
     session::UserType,
     types::AuthPin,
 };
-use isakmp::{
+use ipsec_ike::{
     certs::ClientCertificate,
     crypto::{DigestType, SignatureScheme},
     ikev2::session::Ikev2Session,

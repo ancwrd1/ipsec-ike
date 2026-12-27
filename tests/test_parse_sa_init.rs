@@ -2,7 +2,7 @@
 //! RFC 7296 §3. A round-trip test can agree with itself while every field sits
 //! at the wrong offset; this one cannot.
 
-use isakmp::{
+use ipsec_ike::{
     ikev2::{
         codec::Ikev2Codec,
         model::{

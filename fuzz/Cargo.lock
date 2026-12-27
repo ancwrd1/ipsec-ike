@@ -178,7 +178,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
 
 [[package]]
-name = "isakmp"
+name = "ipsec-ike"
 version = "0.3.0"
 dependencies = [
  "async-trait",
@@ -205,10 +205,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "isakmp-fuzz"
+name = "ipsec-ike-fuzz"
 version = "0.0.0"
 dependencies = [
- "isakmp",
+ "ipsec-ike",
  "libfuzzer-sys",
 ]
 

@@ -14,7 +14,7 @@
 //! ```no_run
 //! use std::{net::SocketAddr, sync::Arc};
 //!
-//! use isakmp::{
+//! use ipsec_ike::{
 //!     ikev2::{
 //!         config::Ikev2Config,
 //!         payload::IdentificationPayload,
@@ -27,7 +27,7 @@
 //! };
 //! use tokio::net::UdpSocket;
 //!
-//! # async fn login() -> isakmp::Result<()> {
+//! # async fn login() -> ipsec_ike::Result<()> {
 //! let socket = Arc::new(UdpSocket::bind("0.0.0.0:0").await?);
 //! socket.connect("vpn.example.com:4500").await?;
 //! let (SocketAddr::V4(local), SocketAddr::V4(gateway)) = (socket.local_addr()?, socket.peer_addr()?) else {

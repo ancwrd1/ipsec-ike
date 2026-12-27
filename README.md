@@ -1,12 +1,12 @@
 # IKE initiator and ESP data path in Rust
 
-[![github actions](https://github.com/ancwrd1/isakmp/workflows/CI/badge.svg)](https://github.com/ancwrd1/isakmp/actions)
+[![github actions](https://github.com/ancwrd1/ipsec-ike/workflows/CI/badge.svg)](https://github.com/ancwrd1/ipsec-ike/actions)
 [![license](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![license](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 ## General information
 
-A library to bring up an IPsec tunnel to a VPN gateway from user space: it negotiates the tunnel and encrypts packets, and leaves moving them to the caller. [snx-rs](https://github.com/ancwrd1/snx-rs) uses it for its Check Point VPN tunnels.
+`ipsec-ike` is a library to bring up an IPsec tunnel to a VPN gateway from user space: it negotiates the tunnel and encrypts packets, and leaves moving them to the caller. [snx-rs](https://github.com/ancwrd1/snx-rs) uses it for its Check Point VPN tunnels.
 
 - IKEv2 with standard gateways, tested with strongSwan, and with Check Point gateways
 - IKEv1 with Check Point gateways only

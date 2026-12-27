@@ -1,6 +1,6 @@
 # Security Policy
 
-`isakmp` negotiates IPsec tunnels, handles VPN credentials and key material, and parses what gateways and anyone on
+`ipsec-ike` negotiates IPsec tunnels, handles VPN credentials and key material, and parses what gateways and anyone on
 the path send. Security reports are welcome.
 
 ## Supported versions
@@ -13,8 +13,8 @@ Only the latest release receives security fixes.
 
 Report it privately in one of these ways:
 
-1. Preferred: [GitHub private vulnerability reporting](https://github.com/ancwrd1/isakmp/security/advisories/new).
-2. Email: dmitry@pankratov.net, with `[isakmp security]` in the subject line.
+1. Preferred: [GitHub private vulnerability reporting](https://github.com/ancwrd1/ipsec-ike/security/advisories/new).
+2. Email: dmitry@pankratov.net, with `[ipsec-ike security]` in the subject line.
 
 Please include the affected version, the enabled features, the kind of gateway and login, steps to reproduce or the
 affected code, and the impact you believe it has. Remove user names, addresses and anything secret from logs first.

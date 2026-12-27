@@ -1,5 +1,5 @@
 [package]
-name = "isakmp-fuzz"
+name = "ipsec-ike-fuzz"
 version = "0.0.0"
 edition = "2024"
 publish = false
@@ -9,7 +9,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
-isakmp = { path = "..", default-features = false, features = ["esp", "ikev1"] }
+ipsec-ike = { path = "..", default-features = false, features = ["esp", "ikev1"] }
 
 # not part of the crate's own build
 [workspace]

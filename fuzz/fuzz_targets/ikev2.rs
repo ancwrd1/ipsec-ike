@@ -1,7 +1,7 @@
 //! Whole messages, and the payloads that are encrypted in most of them.
 #![no_main]
 
-use isakmp::{
+use ipsec_ike::{
     ikev2::{codec::Ikev2Codec, payload::Payload},
     message::IsakmpMessageCodec,
 };

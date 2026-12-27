@@ -9,7 +9,7 @@ use std::{
 };
 
 use bytes::Bytes;
-use isakmp::{
+use ipsec_ike::{
     ErrorKind,
     crypto::GroupType,
     esp::{EspCodec, EspEncapType},

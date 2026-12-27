@@ -6,7 +6,7 @@ use std::{
     sync::{Arc, LazyLock},
 };
 
-use isakmp::{
+use ipsec_ike::{
     crypto::{CipherType, IcvLength},
     esp::{EspCodec, EspEncapType},
     fuzzing::strip_esp_trailer,

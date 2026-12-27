@@ -1,7 +1,7 @@
 //! EAP packets, and EAP-MSCHAPv2 in them.
 #![no_main]
 
-use isakmp::{fuzzing::parse_mschapv2, ikev2::eap::EapMessage};
+use ipsec_ike::{fuzzing::parse_mschapv2, ikev2::eap::EapMessage};
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {

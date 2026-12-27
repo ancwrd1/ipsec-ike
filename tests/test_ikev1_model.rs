@@ -1,7 +1,7 @@
 //! Guards the IKEv1 registries, the shared attribute TLV and the payload
 //! chain writer against regressions from the ikev1/ikev2 model split.
 
-use isakmp::{
+use ipsec_ike::{
     ikev1::{codec::Ikev1Codec, model::*, payload::AttributesPayload, session::Ikev1Session},
     message::IsakmpMessageCodec,
     model::{DataAttribute, Identity},

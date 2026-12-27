@@ -11,7 +11,7 @@ use byteorder::{BigEndian, ReadBytesExt};
 use bytes::{Buf, Bytes};
 use clap::{Parser, Subcommand};
 use ipnet::Ipv4Net;
-use isakmp::{
+use ipsec_ike::{
     ikev1::{
         model::{ConfigAttributeType, EspAttributeType, IdentityRequest},
         payload::AttributesPayload,
@@ -280,7 +280,7 @@ async fn main() -> anyhow::Result<()> {
         .next()
         .context("No address")?;
 
-    let transport = Box::new(isakmp::transport::TcptTransport::new(
+    let transport = Box::new(ipsec_ike::transport::TcptTransport::new(
         TcptDataType::Ike,
         socket_address,
         session.new_codec(),
