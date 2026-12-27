@@ -149,7 +149,7 @@ impl Ikev2Session {
     }
 
     /// Takes up the algorithms the responder chose.
-    pub fn init_from_sa(&self, proposal: Ikev2SaProposal) -> Result<()> {
+    pub(crate) fn init_from_sa(&self, proposal: Ikev2SaProposal) -> Result<()> {
         self.inner().init_from_sa(proposal)
     }
 
@@ -277,7 +277,7 @@ impl Ikev2Session {
     }
 
     /// Derives the child SA keys and installs them for [`crate::esp`].
-    pub fn init_from_child_sa(&self, proposal: Ikev2EspProposal) -> Result<()> {
+    pub(crate) fn init_from_child_sa(&self, proposal: Ikev2EspProposal) -> Result<()> {
         self.inner().init_from_child_sa(proposal)
     }
 

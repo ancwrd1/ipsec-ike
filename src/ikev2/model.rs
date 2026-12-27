@@ -252,6 +252,7 @@ registry! {
 /// `ikev1::model::SaProposal`, which carries an IKEv1 attribute set
 /// instead.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Ikev2SaProposal {
     /// The initiator's SPI.
     pub initiator_spi: u64,
@@ -300,6 +301,7 @@ registry! {
 /// chose is for packets arriving, the one the responder chose for packets we
 /// send.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Ikev2EspProposal {
     /// SPI we put in SAi2, which the responder will send to.
     pub spi_i: u32,
