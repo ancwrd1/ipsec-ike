@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-29
+
+### Added
+
+- HMAC-SHA2-384 and HMAC-SHA2-512 for ESP with IKEv1. The IKE SA already had them.
+
+### Removed
+
+- `ikev1::model::EspAuthAlgorithm::HmacSha160`. Its number, 7, is that of HMAC-SHA2-512 in IKEv1; only IKEv2 uses it for HMAC-SHA1-160.
+- `ikev1::model::EspAuthAlgorithm::HmacSha256v2`, which is no longer offered. Its number, 12, means HMAC-SHA2-256 in IKEv2 only; `HmacSha256` is the one for IKEv1.
+
 ## [0.3.0] - 2026-12-27
 
 The first version for gateways other than Check Point's.
@@ -54,5 +65,6 @@ The first version for gateways other than Check Point's.
 - Two panics on malformed messages, found by fuzzing: an EAP request that ends before its method type, and an IKEv1 delete payload with empty SPIs.
 - Keys are no longer written to the log at trace level, nor to the `Debug` output of the types that hold them. The same goes for the session cookie of a Check Point gateway.
 
-[Unreleased]: https://github.com/ancwrd1/ipsec-ike/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ancwrd1/ipsec-ike/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ancwrd1/ipsec-ike/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/ancwrd1/ipsec-ike/releases/tag/v0.3.0

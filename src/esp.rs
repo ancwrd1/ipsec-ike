@@ -634,7 +634,7 @@ mod tests {
             CipherType::Aes256Cbc,
         ];
 
-        // HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA1-160 and HMAC-SHA2-256-128: the
+        // HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA1-160 and the HMAC-SHA2 of RFC 4868: the
         // same digest can carry different truncations, which is why the ICV
         // length is stored rather than derived
         let auths = [
@@ -666,6 +666,20 @@ mod tests {
                 },
                 32,
             ),
+            (
+                EspAuthentication {
+                    digest: DigestType::Sha384,
+                    icv_len: 24,
+                },
+                48,
+            ),
+            (
+                EspAuthentication {
+                    digest: DigestType::Sha512,
+                    icv_len: 32,
+                },
+                64,
+            ),
         ];
 
         for (encap, cipher, (auth, sk_a_len)) in iproduct!([EspEncapType::Udp, EspEncapType::None], ciphers, auths) {
@@ -682,6 +696,37 @@ mod tests {
                     auth: Some(auth),
                 },
             );
+        }
+    }
+
+    /// RFC 4868 §2.7.2, the first test case of each algorithm.
+    #[test]
+    fn test_sha2_icv_known_answers() {
+        let codec = EspCodec::new(Ipv4Addr::LOCALHOST, Ipv4Addr::LOCALHOST, EspEncapType::None);
+
+        for (digest, key_len, expected) in [
+            (DigestType::Sha256, 32, "198a607eb44bfbc69903a0f1cf2bbdc5"),
+            (
+                DigestType::Sha384,
+                48,
+                "b6a8d5636f5c6a7224f9977dcf7ee6c7fb6d0c48cbdee973",
+            ),
+            (
+                DigestType::Sha512,
+                64,
+                "637edc6e01dce7e6742a99451aae82df23da3e92439e590e43e761b33e910fb8",
+            ),
+        ] {
+            let params = EspCryptMaterial {
+                sk_a: vec![0x0b; key_len].into(),
+                auth: Some(EspAuthentication {
+                    digest,
+                    icv_len: expected.len() / 2,
+                }),
+                ..Default::default()
+            };
+            let icv = codec.authenticate(&params, &[b"Hi ", b"There"]).unwrap();
+            assert_eq!(hex::encode(icv), expected, "{digest:?}");
         }
     }
 

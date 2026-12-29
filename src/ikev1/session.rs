@@ -689,7 +689,7 @@ mod tests {
                 spi_r: 0x11223344,
                 nonce_r: Bytes::from_static(&[2; NONCE_SIZE]),
                 transform_id: TransformId::EspAesCbc,
-                auth_alg: EspAuthAlgorithm::HmacSha256v2,
+                auth_alg: EspAuthAlgorithm::HmacSha256,
                 key_len: 32,
                 peer_initiated: false,
             })
@@ -706,6 +706,52 @@ mod tests {
             IkeGroupDescription::Oakley2,
             GroupType::Oakley2,
         )
+    }
+
+    /// The longer integrity keys take several rounds of KEYMAT, RFC 2409 §5.5.
+    #[test]
+    fn test_esp_keys_for_long_sha2() {
+        let session = default_session();
+
+        for (number, digest, key_len, icv_len) in [(6u16, DigestType::Sha384, 48, 24), (7, DigestType::Sha512, 64, 32)]
+        {
+            session
+                .init_from_qm(EspProposal {
+                    spi_i: 0xaabbccdd,
+                    nonce_i: Bytes::from_static(&[1; NONCE_SIZE]),
+                    spi_r: 0x11223344,
+                    nonce_r: Bytes::from_static(&[2; NONCE_SIZE]),
+                    transform_id: TransformId::EspAesCbc,
+                    auth_alg: number.into(),
+                    key_len: 32,
+                    peer_initiated: false,
+                })
+                .unwrap();
+
+            let mut keymat = Vec::new();
+            let mut previous = Bytes::new();
+            while keymat.len() < 32 + key_len {
+                previous = session
+                    .prf(
+                        &session.session_keys().skeyid_d,
+                        &[
+                            &previous,
+                            &[3],
+                            &0xaabbccddu32.to_be_bytes(),
+                            &[1; NONCE_SIZE],
+                            &[2; NONCE_SIZE],
+                        ],
+                    )
+                    .unwrap();
+                keymat.extend_from_slice(&previous);
+            }
+
+            let esp_in = session.esp_in();
+            assert_eq!(esp_in.sk_e, keymat[..32]);
+            assert_eq!(esp_in.sk_a, keymat[32..32 + key_len]);
+            let auth = esp_in.auth.unwrap();
+            assert_eq!((auth.digest, auth.icv_len), (digest, icv_len));
+        }
     }
 
     #[test]

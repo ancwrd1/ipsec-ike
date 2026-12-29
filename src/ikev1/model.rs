@@ -159,7 +159,8 @@ registry! {
 }
 
 registry! {
-    /// ESP authentication algorithms, RFC 2407 §4.5. IKEv2 negotiates ESP
+    /// ESP authentication algorithms, RFC 2407 §4.5 and the IANA registry that
+    /// extends it, with the SHA-2 variants of RFC 4868. IKEv2 negotiates ESP
     /// integrity with its own transform registry
     /// ([`crate::ikev2::model::IntegrityAlgorithm`]), whose numbering only
     /// partly agrees with this one — resolve both into
@@ -168,10 +169,11 @@ registry! {
     EspAuthAlgorithm: u16 {
         HmacMd5 = 1,
         HmacSha96 = 2,
-        HmacSha160 = 7,
         #[default]
         HmacSha256 = 5,
-        HmacSha256v2 = 12,
+        HmacSha384 = 6,
+        /// Not HMAC-SHA1-160, which has this number in IKEv2 only.
+        HmacSha512 = 7,
     }
 }
 
@@ -181,8 +183,10 @@ impl EspAuthAlgorithm {
     pub fn to_authentication(&self) -> Result<EspAuthentication> {
         let digest = match self {
             EspAuthAlgorithm::HmacMd5 => DigestType::Md5,
-            EspAuthAlgorithm::HmacSha96 | EspAuthAlgorithm::HmacSha160 => DigestType::Sha1,
-            EspAuthAlgorithm::HmacSha256 | EspAuthAlgorithm::HmacSha256v2 => DigestType::Sha256,
+            EspAuthAlgorithm::HmacSha96 => DigestType::Sha1,
+            EspAuthAlgorithm::HmacSha256 => DigestType::Sha256,
+            EspAuthAlgorithm::HmacSha384 => DigestType::Sha384,
+            EspAuthAlgorithm::HmacSha512 => DigestType::Sha512,
             EspAuthAlgorithm::Other(other) => {
                 bail!("Unsupported ESP authentication algorithm: {}", other)
             }
@@ -198,19 +202,23 @@ impl EspAuthAlgorithm {
     pub fn key_len(&self) -> usize {
         match self {
             EspAuthAlgorithm::HmacMd5 => 16,
-            EspAuthAlgorithm::HmacSha96 | EspAuthAlgorithm::HmacSha160 => 20,
-            EspAuthAlgorithm::HmacSha256 | EspAuthAlgorithm::HmacSha256v2 => 32,
+            EspAuthAlgorithm::HmacSha96 => 20,
+            EspAuthAlgorithm::HmacSha256 => 32,
+            EspAuthAlgorithm::HmacSha384 => 48,
+            EspAuthAlgorithm::HmacSha512 => 64,
             EspAuthAlgorithm::Other(_) => 0,
         }
     }
 
     /// Truncated ICV length: HMAC-MD5-96 (RFC 2403) and HMAC-SHA1-96
-    /// (RFC 2404) both keep 12 octets.
+    /// (RFC 2404) both keep 12 octets, the SHA-2 variants half the digest
+    /// (RFC 4868 §2.3).
     pub fn hash_len(&self) -> usize {
         match self {
             EspAuthAlgorithm::HmacMd5 | EspAuthAlgorithm::HmacSha96 => 12,
-            EspAuthAlgorithm::HmacSha160 => 20,
-            EspAuthAlgorithm::HmacSha256 | EspAuthAlgorithm::HmacSha256v2 => 16,
+            EspAuthAlgorithm::HmacSha256 => 16,
+            EspAuthAlgorithm::HmacSha384 => 24,
+            EspAuthAlgorithm::HmacSha512 => 32,
             EspAuthAlgorithm::Other(_) => 0,
         }
     }

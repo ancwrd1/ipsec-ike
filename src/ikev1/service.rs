@@ -344,9 +344,9 @@ impl Ikev1Service {
         ] {
             let proposals = iproduct!(
                 [
-                    EspAuthAlgorithm::HmacSha256v2,
+                    EspAuthAlgorithm::HmacSha512,
+                    EspAuthAlgorithm::HmacSha384,
                     EspAuthAlgorithm::HmacSha256,
-                    EspAuthAlgorithm::HmacSha160,
                     EspAuthAlgorithm::HmacSha96,
                     EspAuthAlgorithm::HmacMd5,
                 ],
@@ -1577,7 +1577,7 @@ mod tests {
                     spi: Bytes::copy_from_slice(&PEER_ESP_SPI.to_be_bytes()),
                     transforms: vec![
                         esp_transform(1, EspAuthAlgorithm::Other(250)),
-                        esp_transform(2, EspAuthAlgorithm::HmacSha256v2),
+                        esp_transform(2, EspAuthAlgorithm::HmacSha256),
                     ],
                 })],
             }),
@@ -1656,7 +1656,7 @@ mod tests {
         let request = peer_quick_mode(&service, 0x3c3c62df);
         let attributes = service.accept_esp(request).await.unwrap();
 
-        assert_eq!(attributes, esp_transform(2, EspAuthAlgorithm::HmacSha256v2).attributes);
+        assert_eq!(attributes, esp_transform(2, EspAuthAlgorithm::HmacSha256).attributes);
 
         let reply = script.sent.lock().unwrap()[0].clone();
         assert_eq!(reply.message_id, 0x3c3c62df);
@@ -1687,6 +1687,36 @@ mod tests {
             )
             .unwrap();
         assert_eq!(esp_in.sk_e, keymat[..32]);
+    }
+
+    #[test]
+    fn test_esp_proposal_offers_every_sha2() {
+        let service = keyed_service(&Script::default());
+        let message = service
+            .build_esp_sa(1, &[0; 32], Ipv4Addr::new(10, 0, 0, 2), Duration::from_secs(3600))
+            .unwrap();
+
+        let offered = message
+            .payloads
+            .iter()
+            .find_map(|p| match p {
+                Payload::SecurityAssociation(sa) => sa.payloads.iter().find_map(|p| match p {
+                    Payload::Proposal(proposal) => Some(&proposal.transforms),
+                    _ => None,
+                }),
+                _ => None,
+            })
+            .unwrap()
+            .iter()
+            .map(|t| {
+                assert!(is_supported_esp_transform(t), "{t:?}");
+                u16::from(esp_transform_keys(t.transform_id, &t.attributes).unwrap().0)
+            })
+            .collect::<Vec<_>>();
+
+        for number in [5, 6, 7] {
+            assert!(offered.contains(&number), "{number} is not offered");
+        }
     }
 
     #[tokio::test(start_paused = true)]

@@ -612,6 +612,16 @@ mod tests {
         );
         assert!(IntegrityAlgorithm::from(5u16).to_authentication().is_err());
 
+        // transform 7: HMAC-SHA2-512 for IKEv1, HMAC-SHA1-160 for IKEv2
+        assert_eq!(
+            EspAuthAlgorithm::from(7u16).to_authentication().unwrap(),
+            EspAuthentication {
+                digest: DigestType::Sha512,
+                icv_len: 32
+            }
+        );
+        assert_eq!(IntegrityAlgorithm::from(7u16), IntegrityAlgorithm::HmacSha1_160);
+
         // transform 2 is HMAC-SHA1-96 in both, and must resolve identically
         assert_eq!(
             EspAuthAlgorithm::from(2u16).to_authentication().unwrap(),
