@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.3.0 (2026-12-27)
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-27
 
 The first version for gateways other than Check Point's.
 
@@ -28,18 +35,24 @@ The first version for gateways other than Check Point's.
 - Enums that may grow, and structs that are only returned, are `#[non_exhaustive]`.
 - A rekey by the gateway is held to the configured algorithms.
 
-### Fixed
-
-- Installing the same keys in an `EspCodec` twice no longer restarts the sequence numbers, also when one codec serves both directions or the SA has outlived its `ttl`.
-- Unprotected IKEv2 messages are ignored once the IKE SA has keys. A forged one could close the tunnel or replace the keys of the child SA.
-- Two panics on malformed messages, found by fuzzing: an EAP request that ends before its method type, and an IKEv1 delete payload with empty SPIs.
-- The SPIs of a received IKEv1 delete payload are no longer off by the two octets of their count.
-- A request of the gateway that crosses one of ours is no longer taken for the response.
-- A PKCS#11 module that stays loaded can be used more than once.
-- Over TCPT, a malformed message is no longer taken for a broken connection, which repeated the request.
-- Keys are no longer written to the log at trace level, nor to the `Debug` output of the types that hold them. The same goes for the session cookie of a Check Point gateway.
-
 ### Removed
 
 - The conversions of `DigestType` and `CipherType` to types of the `openssl` crate.
 - The `rfc1751` and `ikev2::signature` modules are private.
+
+### Fixed
+
+- The SPIs of a received IKEv1 delete payload are no longer off by the two octets of their count.
+- A request of the gateway that crosses one of ours is no longer taken for the response.
+- A PKCS#11 module that stays loaded can be used more than once.
+- Over TCPT, a malformed message is no longer taken for a broken connection, which repeated the request.
+
+### Security
+
+- Installing the same keys in an `EspCodec` twice no longer restarts the sequence numbers, also when one codec serves both directions or the SA has outlived its `ttl`.
+- Unprotected IKEv2 messages are ignored once the IKE SA has keys. A forged one could close the tunnel or replace the keys of the child SA.
+- Two panics on malformed messages, found by fuzzing: an EAP request that ends before its method type, and an IKEv1 delete payload with empty SPIs.
+- Keys are no longer written to the log at trace level, nor to the `Debug` output of the types that hold them. The same goes for the session cookie of a Check Point gateway.
+
+[Unreleased]: https://github.com/ancwrd1/ipsec-ike/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/ancwrd1/ipsec-ike/releases/tag/v0.3.0
